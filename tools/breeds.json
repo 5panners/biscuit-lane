@@ -1,0 +1,423 @@
+{
+ "shiba": {
+  "pattern": "shiba",
+  "shape": {
+   "ear": "point",
+   "earS": 0.72,
+   "tail": "curl",
+   "fur": 0.042,
+   "cheek": 1.08,
+   "tailF": 1.5
+  },
+  "coats": [
+   {
+    "n": "Toasted red",
+    "c": [
+     "#cf7a35",
+     "#a9531f",
+     "#fbeedd"
+    ]
+   },
+   {
+    "n": "Black sesame",
+    "c": [
+     "#3b302d",
+     "#221b1b",
+     "#f0d9bd"
+    ]
+   },
+   {
+    "n": "Cream",
+    "c": [
+     "#ecd2ab",
+     "#ddb783",
+     "#fff8ec"
+    ]
+   }
+  ]
+ },
+ "golden": {
+  "pattern": "golden",
+  "shape": {
+   "ear": "flop",
+   "tail": "plume",
+   "fur": 0.062,
+   "ruff": 1.3,
+   "legF": 0.6,
+   "headF": 0.34,
+   "tailF": 1.5,
+   "earF": 0.7,
+   "earS": 1.06,
+   "muz": 1.12,
+   "muzW": 1.08
+  },
+  "coats": [
+   {
+    "n": "Honey",
+    "c": [
+     "#eab35f",
+     "#cf8a3a",
+     "#fdeac4"
+    ]
+   },
+   {
+    "n": "Pale cream",
+    "c": [
+     "#f0dcb8",
+     "#ddb985",
+     "#fffaf0"
+    ]
+   },
+   {
+    "n": "Deep amber",
+    "c": [
+     "#b8672a",
+     "#8d4518",
+     "#e2a765"
+    ]
+   }
+  ]
+ },
+ "corgi": {
+  "pattern": "corgi",
+  "shape": {
+   "leg": 0.58,
+   "len": 1.22,
+   "ear": "bat",
+   "earS": 0.86,
+   "tail": "stub",
+   "fur": 0.046,
+   "girth": 1.04,
+   "muz": 0.95,
+   "head": 1.08
+  },
+  "coats": [
+   {
+    "n": "Fox red",
+    "c": [
+     "#d98540",
+     "#b5602a",
+     "#fffaf2"
+    ]
+   },
+   {
+    "n": "Sable",
+    "c": [
+     "#9c6a45",
+     "#4c3429",
+     "#fffaf2"
+    ]
+   },
+   {
+    "n": "Tricolour",
+    "c": [
+     "#352c2c",
+     "#b06a35",
+     "#fffaf2"
+    ]
+   }
+  ]
+ },
+ "pug": {
+  "pattern": "pug",
+  "shape": {
+   "leg": 0.8,
+   "muz": 0.12,
+   "muzW": 1.22,
+   "ear": "button",
+   "earS": 0.8,
+   "tail": "curl",
+   "fur": 0.017,
+   "girth": 1.12,
+   "eye": 1.14,
+   "tailF": 1,
+   "legF": 0.8,
+   "headF": 0.9,
+   "earF": 0.8,
+   "ruff": 1
+  },
+  "coats": [
+   {
+    "n": "Fawn",
+    "c": [
+     "#dcb786",
+     "#33282a",
+     "#f1dcb9"
+    ]
+   },
+   {
+    "n": "Ink",
+    "c": [
+     "#322c30",
+     "#1f1b1f",
+     "#463d42"
+    ]
+   },
+   {
+    "n": "Apricot",
+    "c": [
+     "#e09f60",
+     "#3d2c2a",
+     "#f5d0a0"
+    ]
+   }
+  ]
+ },
+ "husky": {
+  "pattern": "husky",
+  "shape": {
+   "leg": 1.08,
+   "ear": "point",
+   "earS": 0.8,
+   "tail": "curl",
+   "fur": 0.056,
+   "ruff": 1.35,
+   "tailF": 1.7
+  },
+  "coats": [
+   {
+    "n": "Storm grey",
+    "c": [
+     "#7e838e",
+     "#3f434d",
+     "#ffffff"
+    ]
+   },
+   {
+    "n": "Copper",
+    "c": [
+     "#b8754a",
+     "#8a4a2a",
+     "#fff8ef"
+    ]
+   },
+   {
+    "n": "Midnight",
+    "c": [
+     "#3c3e48",
+     "#1e1f27",
+     "#ffffff"
+    ]
+   }
+  ]
+ },
+ "beagle": {
+  "pattern": "beagle",
+  "shape": {
+   "leg": 0.9,
+   "ear": "long",
+   "earS": 0.95,
+   "tail": "rise",
+   "fur": 0.019,
+   "tailF": 1.2,
+   "legF": 0.8,
+   "headF": 0.8,
+   "earF": 0.8,
+   "ruff": 1
+  },
+  "coats": [
+   {
+    "n": "Classic tricolour",
+    "c": [
+     "#b9743d",
+     "#2c2422",
+     "#fffaf2"
+    ]
+   },
+   {
+    "n": "Lemon",
+    "c": [
+     "#e3b46f",
+     "#e9c285",
+     "#fffaf2"
+    ]
+   },
+   {
+    "n": "Chocolate",
+    "c": [
+     "#a5683c",
+     "#553223",
+     "#fffaf2"
+    ]
+   }
+  ]
+ },
+ "poodle": {
+  "pattern": "solid",
+  "shape": {
+   "leg": 1.0,
+   "ear": "flop",
+   "earS": 0.9,
+   "tail": "pom",
+   "fur": 0.07,
+   "curl": 1,
+   "ruff": 1,
+   "headF": 0.95,
+   "legF": 0.6,
+   "earF": 1.0,
+   "tailF": 0.9,
+   "muzW": 0.85,
+   "girth": 0.92
+  },
+  "coats": [
+   {
+    "n": "Apricot",
+    "c": [
+     "#d99a5e",
+     "#c07f45",
+     "#f2c794"
+    ]
+   },
+   {
+    "n": "Snow",
+    "c": [
+     "#f3ece2",
+     "#e6dacb",
+     "#ffffff"
+    ]
+   },
+   {
+    "n": "Cocoa",
+    "c": [
+     "#6e4632",
+     "#573526",
+     "#8a5c43"
+    ]
+   }
+  ]
+ },
+ "dachshund": {
+  "pattern": "dachs",
+  "shape": {
+   "leg": 0.46,
+   "len": 1.42,
+   "girth": 0.9,
+   "ear": "long",
+   "earS": 0.92,
+   "tail": "whip",
+   "fur": 0.015,
+   "muz": 1.35,
+   "muzW": 0.88,
+   "head": 1.02,
+   "legF": 0.8,
+   "headF": 0.8,
+   "earF": 0.8,
+   "ruff": 1,
+   "tailF": 1
+  },
+  "coats": [
+   {
+    "n": "Black and tan",
+    "c": [
+     "#2d2423",
+     "#bd6f35",
+     "#2d2423"
+    ]
+   },
+   {
+    "n": "Red",
+    "c": [
+     "#a4522a",
+     "#c47a45",
+     "#b76536"
+    ]
+   },
+   {
+    "n": "Chocolate and cream",
+    "c": [
+     "#5d3727",
+     "#e0b27c",
+     "#5d3727"
+    ]
+   }
+  ]
+ },
+ "dalmatian": {
+  "pattern": "spots",
+  "shape": {
+   "leg": 1.12,
+   "ear": "flop",
+   "earS": 0.95,
+   "tail": "whip",
+   "fur": 0.015,
+   "tailF": 1,
+   "legF": 0.8,
+   "headF": 0.8,
+   "earF": 0.8,
+   "ruff": 1,
+   "girth": 0.95
+  },
+  "coats": [
+   {
+    "n": "Ink spots",
+    "c": [
+     "#fbf8f3",
+     "#26212a",
+     "#ffffff"
+    ]
+   },
+   {
+    "n": "Liver spots",
+    "c": [
+     "#fbf6ee",
+     "#6b3f2a",
+     "#ffffff"
+    ]
+   },
+   {
+    "n": "Honey spots",
+    "c": [
+     "#fffaf0",
+     "#cf9550",
+     "#ffffff"
+    ]
+   }
+  ]
+ },
+ "pomeranian": {
+  "pattern": "shiba",
+  "shape": {
+   "leg": 0.72,
+   "len": 0.82,
+   "ear": "point",
+   "earS": 0.5,
+   "tail": "curl",
+   "fur": 0.098,
+   "ruff": 1.25,
+   "headF": 0.62,
+   "legF": 0.4,
+   "tailF": 1.15,
+   "muz": 0.75,
+   "muzW": 0.85,
+   "head": 1.05,
+   "cheek": 1.0,
+   "earF": 0.22
+  },
+  "coats": [
+   {
+    "n": "Marmalade",
+    "c": [
+     "#e08f45",
+     "#c26d2b",
+     "#fbe3c0"
+    ]
+   },
+   {
+    "n": "Cloud",
+    "c": [
+     "#f8f0e4",
+     "#efe0cb",
+     "#ffffff"
+    ]
+   },
+   {
+    "n": "Smoke",
+    "c": [
+     "#6d6a70",
+     "#454248",
+     "#c9c2bf"
+    ]
+   }
+  ]
+ }
+}
