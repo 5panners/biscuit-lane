@@ -46,7 +46,7 @@ input[type=text]{font:700 19px var(--f);color:var(--ink);background:var(--card);
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition:none!important}}
 
 .qr{position:absolute;right:max(20px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:3px;padding:12px 12px 10px;background:#fff8ea;border:4px solid var(--ink);border-radius:20px;color:var(--ink);box-shadow:0 6px 0 rgba(0,0,0,.18)}
-.qr svg{width:120px;height:120px;display:block;border-radius:8px}
+.qr canvas{width:120px;height:120px;display:block;border-radius:8px;background:#fff}
 .qr b{font:800 15px var(--f);margin-top:4px}
 .qr span{font:700 12px var(--f);opacity:.7}
 @media(hover:none),(pointer:coarse),(max-width:900px){.qr{display:none}}
