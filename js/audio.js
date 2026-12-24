@@ -2,6 +2,7 @@
 let ac,master,mus,sfx,rev,on={music:.5,sfx:.9};
 export function initAudio(){ if(ac){ac.resume();return;} try{ac=new (window.AudioContext||window.webkitAudioContext)();}catch(e){return;} master=ac.createDynamicsCompressor();master.connect(ac.destination);mus=ac.createGain();sfx=ac.createGain();mus.gain.value=on.music*.5;sfx.gain.value=on.sfx;mus.connect(master);sfx.connect(master);
   rev=ac.createConvolver();const L=ac.sampleRate*1.3|0,b=ac.createBuffer(2,L,ac.sampleRate);for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<L;i++)d[i]=(Math.random()*2-1)*(1-i/L)**3;}rev.buffer=b;const rg=ac.createGain();rg.gain.value=.22;rev.connect(rg);rg.connect(master);tick(); }
+export function hush(b){ if(ac)b?ac.suspend():ac.resume(); }
 export function volume(k,v){on[k]=v;if(ac)(k==='music'?mus:sfx).gain.value=v*(k==='music'?.5:1);}
 const env=(g,t,a,p,d)=>{g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(p,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+a+d);};
 function tone(f,t,d,p,type='sine',out=sfx,a=.004,f2){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);env(g,t,a,p,d);o.connect(g);g.connect(out);o.start(t);o.stop(t+a+d+.05);return g;}

@@ -2,7 +2,7 @@
 
 A cosy 3D puppy-raising game for the browser. Adopt a puppy from ten breeds, then pet, feed, bathe, train, dress up and walk them, and enter disc, agility and trick contests.
 
-Works on desktop and on phones, upright or sideways. Progress is saved in your browser.
+Works on desktop and on phones, upright or sideways. Progress is saved in your browser. There is a full screen button; on iPhone it explains how to add the game to your Home Screen, which hides the browser bars.
 
 ## Run it locally
 

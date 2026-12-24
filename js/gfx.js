@@ -1,5 +1,6 @@
 // Render pipeline: HDR scene -> ambient occlusion + depth of field + bloom -> filmic grade
 import * as THREE from 'three';
+export const view={w:innerWidth,h:innerHeight};
 export const U = { time:{value:0}, wind:{value:.5}, touch:{value:new THREE.Vector4(0,-9,0,.2)} };
 const quadV=`varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}`;
 export class Gfx{
@@ -44,7 +45,7 @@ export class Gfx{
       {t:T(),bl:T(),b1:T(),b2:T(),ao:T(),useDof:{value:1},useAO:{value:1},ex:{value:1},flash:{value:0},warm:{value:0},time:U.time});
     this.resize();
   }
-  resize(){ const w=innerWidth,h=innerHeight,p=this.pr*this.scale; this.r.setPixelRatio(p); this.r.setSize(w,h,false); const W=Math.max(2,w*p|0),H=Math.max(2,h*p|0); this.W=W;this.H=H;
+  resize(){ const c=this.r.domElement,w=view.w=c.clientWidth||innerWidth,h=view.h=c.clientHeight||innerHeight,p=this.pr*this.scale,k=w+'/'+h+'/'+p; if(k===this.key)return; this.key=k; this.r.setPixelRatio(p); this.r.setSize(w,h,false); const W=Math.max(2,w*p|0),H=Math.max(2,h*p|0); this.W=W;this.H=H;
     this.main.setSize(W,H); for(const t of[this.half,this.blur,this.ao,this.ao2])t.setSize(W>>1,H>>1); this.b[0].setSize(W>>2,H>>2);this.b[1].setSize(W>>2,H>>2);this.b[2].setSize(W>>4,H>>4);this.b[3].setSize(W>>4,H>>4); }
   pass(m,t){ this.quad.material=m; this.r.setRenderTarget(t); this.r.render(this.qs,this.qc); }
   render(scene,cam){ const r=this.r; r.info.reset(); r.setRenderTarget(this.main); r.render(scene,cam); const D=this.main.depthTexture,w=this.W,h=this.H,q=this.quality;

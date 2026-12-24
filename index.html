@@ -2,6 +2,8 @@
 <html lang="en"><head><meta charset="utf-8"><title>Biscuit Lane</title>
 <meta name="claude:search" content="Biscuit Lane is an original 3D puppy-raising game. Adopt a fluffy puppy from ten breeds, then pet, feed, bathe, train, dress up and walk them, and enter disc, agility and trick contests. Cozy cottage, sunny park and village street with soft fur and warm light. A virtual pet or dog care simulation.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Biscuit Lane"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;700;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
 <link href="style.css" rel="stylesheet">
 </head><body>
@@ -9,5 +11,6 @@
 <div id="boot"><div class="logo">Biscuit Lane</div><p id="bootmsg">Opening the front door</p><div class="bar"><i id="bootbar"></i></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
-<script type="module" src="js/game.js"></script>
+<link rel="modulepreload" href="js/gfx.js"><link rel="modulepreload" href="js/dog.js"><link rel="modulepreload" href="js/world.js"><link rel="modulepreload" href="js/props.js"><link rel="modulepreload" href="js/audio.js"><link rel="modulepreload" href="js/data.js"><link rel="modulepreload" href="js/ui.js"><link rel="modulepreload" href="js/walk.js"><link rel="modulepreload" href="js/contest.js"><link rel="modulepreload" href="js/screen.js">
+<link rel="preload" href="room/room.json" as="fetch" crossorigin><script type="module" src="js/game.js"></script>
 </body></html>

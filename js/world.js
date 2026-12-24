@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { U } from './gfx.js';
+import { U } from './gfx.js'; import { coarse } from './screen.js';
 export const R=(s=1)=>()=>(s=(s*16807)%2147483647)/2147483647;
 export const mat=(c,r=.75,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:r,...o});
 export const mesh=(g,m,x=0,y=0,z=0,sh=true)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.castShadow=sh;o.receiveShadow=true;return o;};
@@ -15,7 +15,7 @@ export function sky(mode){ const c=SKY[mode].map(x=>new THREE.Color(x)); const m
   fragmentShader:`varying vec3 d;uniform vec3 a,b,c;uniform float t,n;${N3} float fb(vec2 p){float s=0.,w=.5;for(int i=0;i<5;i++){s+=w*vn(p);p=p*2.03+7.;w*=.5;}return s;}
   void main(){vec3 v=normalize(d);float h=max(v.y,0.);vec3 k=mix(c,b,smoothstep(0.,.16,h));k=mix(k,a,smoothstep(.1,.75,h));vec2 p=v.xz/(h+.16)*1.15+t*.008;float f=fb(p),g=fb(p+vec2(.12,.16));float cl=smoothstep(.47,.68,f);vec3 cc=mix(mix(b,vec3(1.),.75)*(1.-n*.65),mix(a,b,.6),smoothstep(.0,.35,g-.42));k=mix(k,cc*1.12,cl*smoothstep(.02,.16,h)*.92);
   if(n>.5){vec3 q=floor(v*150.);float s=step(.9975,h3(q));k+=s*(.6+.4*sin(t*2.+q.x))*(1.-cl);}gl_FragColor=vec4(k,1.);}`}); const o=new THREE.Mesh(new THREE.SphereGeometry(90,40,24),m);o.renderOrder=-10;o.frustumCulled=false;return o; }
-export function lights(s,o){ const l=new THREE.DirectionalLight(o.sun,o.i);l.position.set(...o.dir);l.castShadow=true;l.shadow.mapSize.set(2048,2048);const c=l.shadow.camera,e=o.ext||9;c.left=c.bottom=-e;c.right=c.top=e;c.near=.5;c.far=60;l.shadow.normalBias=.035;l.shadow.radius=o.soft||3;l.shadow.bias=-.0004;s.add(l,l.target);const h=new THREE.HemisphereLight(o.sky,o.gnd,o.h);s.add(h);return{sun:l,hemi:h,dir:new THREE.Vector3(...o.dir)}; }
+export function lights(s,o){ const l=new THREE.DirectionalLight(o.sun,o.i);l.position.set(...o.dir);l.castShadow=true;l.shadow.mapSize.setScalar(coarse?1024:2048);const c=l.shadow.camera,e=o.ext||9;c.left=c.bottom=-e;c.right=c.top=e;c.near=.5;c.far=60;l.shadow.normalBias=.035;l.shadow.radius=o.soft||3;l.shadow.bias=-.0004;s.add(l,l.target);const h=new THREE.HemisphereLight(o.sky,o.gnd,o.h);s.add(h);return{sun:l,hemi:h,dir:new THREE.Vector3(...o.dir)}; }
 // ---------------------------------------------------------------- the cottage
 const b64=(s,T)=>{const b=atob(s),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return new T(a.buffer);};
 export async function home(){ const S=new THREE.Scene,d=await fetch('room/room.json').then(r=>r.json()),tl=new THREE.TextureLoader; const [ld,ln]=await Promise.all(['day','night'].map(n=>tl.loadAsync(`room/room_${n}.webp`)));
@@ -121,7 +121,7 @@ const SUN={day:{sun:'#fff0d2',i:3.3,sky:'#bfe3ff',gnd:'#8fae5a',h:1.75},eve:{sun
 export function park(mode,show){ const S=new THREE.Scene;S.add(sky(mode));S.fog=new THREE.Fog(SKY[mode][1],16,62);const L=lights(S,{...SUN[mode],dir:mode==='eve'?[-9,5.5,4]:[-6,10,6],ext:11}); const up=[];
   const hgt=(x,z)=>{const r=Math.hypot(x*.8,z+1);return Math.max(0,r-9.5)**1.35*.14+Math.max(0,r-10)*.04*Math.sin(x*.5)*Math.cos(z*.4);};
   const g=new THREE.PlaneGeometry(110,110,110,110);g.rotateX(-Math.PI/2);const p=g.attributes.position;for(let i=0;i<p.count;i++)p.setY(i,Math.min(hgt(p.getX(i),p.getZ(i)),14));g.computeVertexNormals();const gm=mesh(g,groundMat('#6aa845','#8fc255'),0,-.01,0,false);S.add(gm);
-  const N=show?36000:62000;S.add(grass(r=>{const a=r()*6.283,d=Math.sqrt(r())*13,x=Math.cos(a)*d*1.15,z=Math.sin(a)*d-1;return[x,z,hgt(x,z)];},N,{h:show?.10:.17}));
+  const N=(show?36000:62000)*(coarse?.68:1)|0;S.add(grass(r=>{const a=r()*6.283,d=Math.sqrt(r())*13,x=Math.cos(a)*d*1.15,z=Math.sin(a)*d-1;return[x,z,hgt(x,z)];},N,{h:show?.10:.17}));
   const r=R(21),fl=[];for(let i=0;i<260;i++){const a=r()*6.283,d=4.6+r()*7,x=Math.cos(a)*d,z=Math.sin(a)*d-1;fl.push([x,z,hgt(x,z)]);}S.add(flowers(fl));
   [[-7.5,-7,1.35,'green'],[-3.6,-11,1.5,'lime'],[4.2,-10.5,1.45,'pink'],[8,-6.5,1.3,'green'],[-10.5,-1.5,1.4,'pink'],[11,-1,1.4,'lime'],[.5,-15,1.7,'green'],[-9,6,1.3,'amber'],[10,6,1.3,'green'],[-14,-9,1.8,'green'],[14,-10,1.8,'amber']].forEach((t,i)=>{const o=tree(t[0],t[1],t[2],t[3],i+1);o.position.y=hgt(t[0],t[1])-.1;S.add(o);});
   // far hills
